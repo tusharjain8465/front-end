@@ -8,23 +8,24 @@
 }
 
 .deposit-header h2 {
-  color: #661717; /* dark red heading */
+  color: #1976d2; /* blue heading */
   font-size: 1.8rem;
 }
 
 .add-btn {
-  background-color: #ff4d4d; /* bright red */
+  background-color: #1976d2; /* primary blue */
   color: white;
   border: none;
   padding: 8px 15px;
   border-radius: 5px;
   cursor: pointer;
   font-size: 1rem;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .add-btn:hover {
-  background-color: #cc0000;
+  background-color: #125a9c; /* darker blue */
+  transform: translateY(-2px);
 }
 
 .add-btn i {
@@ -42,7 +43,7 @@
 
 .filter-section label {
   font-weight: bold;
-  color: #333;
+  color: #004080; /* navy */
 }
 
 .filter-section select {
@@ -51,12 +52,13 @@
   border: 1px solid #ccc;
   min-width: 140px;
   font-size: 0.95rem;
-  transition: border-color 0.3s ease;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .filter-section select:focus {
-  border-color: #661717;
+  border-color: #1976d2;
   outline: none;
+  box-shadow: 0 0 5px rgba(25, 118, 210, 0.3);
 }
 
 /* Table styles */
@@ -83,18 +85,18 @@ th, td {
 }
 
 th {
-  background-color: #661717;
+  background-color: #1976d2; /* blue header */
   color: white;
   font-weight: 600;
 }
 
 tbody tr {
-  background-color: #fff0f0; /* very light pink for rows */
+  background-color: #f0f7ff; /* very light blue row */
   transition: background-color 0.2s ease;
 }
 
 tbody tr:hover {
-  background-color: #ffe6e6; /* highlight row on hover */
+  background-color: #e3f2fd; /* soft blue highlight */
 }
 
 /* Buttons inside table */
@@ -105,11 +107,12 @@ td button {
   border: none;
   cursor: pointer;
   font-size: 0.85rem;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 td button:hover {
-  opacity: 0.8;
+  opacity: 0.9;
+  transform: translateY(-2px);
 }
 
 /* Specific button colors */
@@ -119,7 +122,7 @@ td button:first-child { /* Edit */
 }
 
 td button:nth-child(2) { /* Delete */
-  background-color: #ff4d4d; /* red */
+  background-color: #f44336; /* red */
   color: white;
 }
 
@@ -144,13 +147,14 @@ td input[type="text"] {
 }
 
 td input:focus {
-  border-color: #661717;
+  border-color: #1976d2;
   outline: none;
+  box-shadow: 0 0 4px rgba(25, 118, 210, 0.3);
 }
 
 /* Highlight row being edited */
 tr.editing-row {
-  background-color: #fff2e6 !important;
+  background-color: #e8f5fe !important; /* subtle light blue */
 }
 
 /* Responsive adjustments */

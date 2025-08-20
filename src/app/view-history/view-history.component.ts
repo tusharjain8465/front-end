@@ -41,12 +41,10 @@ export class ViewHistoryComponent implements OnInit {
   }
 
   private loadClients(): void {
-    // Subscribe to global client cache
     ClientCache.clients$.subscribe(res => {
       this.clients = res;
     });
 
-    // Fetch from backend only if cache not loaded
     if (!ClientCache.loaded) this.addClientService.refreshClients();
   }
 
@@ -54,7 +52,8 @@ export class ViewHistoryComponent implements OnInit {
     if (this.selectedClient) {
       this.http.get<SaleEntry[]>(`${this.salesBaseUrl}/by-client/${this.selectedClient}`)
         .subscribe(data => {
-          this.groupedSales = this.groupSalesByDate(data);
+          const limited = this.limitToLast3Days(data);
+          this.groupedSales = this.groupSalesByDate(limited);
         });
     } else {
       this.fetchAllSales();
@@ -64,8 +63,21 @@ export class ViewHistoryComponent implements OnInit {
   fetchAllSales(): void {
     this.http.get<SaleEntry[]>(`${this.salesBaseUrl}/all-sales/all`)
       .subscribe(data => {
-        this.groupedSales = this.groupSalesByDate(data);
+        const limited = this.limitToLast3Days(data);
+        this.groupedSales = this.groupSalesByDate(limited);
       });
+  }
+
+  /** 🔹 Keep only sales from the last 3 days */
+  private limitToLast3Days(sales: SaleEntry[]): SaleEntry[] {
+    const today = new Date();
+    const threeDaysAgo = new Date();
+    threeDaysAgo.setDate(today.getDate() - 3); // today + previous 2 days = 3 days total
+
+    return sales.filter(sale => {
+      const saleDate = new Date(sale.saleDateTime);
+      return saleDate >= threeDaysAgo;
+    });
   }
 
   private groupSalesByDate(sales: SaleEntry[]): GroupedSales[] {

@@ -38,7 +38,7 @@ export class SalesManagementComponent implements OnInit {
   // Helper: Get current IST date-time in "yyyy-MM-ddTHH:mm:ss" format
   private getCurrentISTDateTime(): string {
     const now = new Date();
-    const istOffsetMinutes = 330;
+    const istOffsetMinutes = 330; // IST = UTC+5:30
     const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
     const istTime = new Date(utc + (istOffsetMinutes * 60000));
 
@@ -51,7 +51,6 @@ export class SalesManagementComponent implements OnInit {
 
     return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}`;
   }
-
 
   private loadClients() {
     // Subscribe to reactive client cache
@@ -85,6 +84,7 @@ export class SalesManagementComponent implements OnInit {
     this.http.post(`${this.salesBaseUrl}/sale-entry/add`, salePayload, { responseType: 'text' })
       .subscribe({
         next: () => {
+          this.playSoftPing(); // <-- Play beep here
           alert(`✅ ${this.saleType === 'sale' ? 'Sale' : 'Return'} entry submitted successfully!`);
           this.resetForm();
           this.isSubmitting = false;
@@ -97,6 +97,27 @@ export class SalesManagementComponent implements OnInit {
       });
   }
 
+  // Beep function
+  private playSoftPing() {
+    const context = new (window.AudioContext || (window as any).webkitAudioContext)();
+
+    // Create oscillator for a short high-pitched ping
+    const oscillator = context.createOscillator();
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(800, context.currentTime); // high pitch
+
+    // Create gain node for volume envelope
+    const gain = context.createGain();
+    gain.gain.setValueAtTime(0, context.currentTime);
+    gain.gain.linearRampToValueAtTime(0.6, context.currentTime + 0.01); // increased volume
+    gain.gain.exponentialRampToValueAtTime(0.01, context.currentTime + 0.9); // decay
+
+    oscillator.connect(gain).connect(context.destination);
+    oscillator.start();
+    oscillator.stop(context.currentTime + 1); // stop after 1 second
+  }
+
+
   private resetForm() {
     this.saleForm = {
       saleDateTime: this.getCurrentISTDateTime(),
@@ -108,6 +129,4 @@ export class SalesManagementComponent implements OnInit {
       returnFlag: this.saleType === 'return'
     };
   }
-
-
 }

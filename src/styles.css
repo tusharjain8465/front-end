@@ -10,7 +10,7 @@ body::before {
 
 
 body {
-  /* background-image: url('assets/new.jpg'); */
+  background-image: url('assets/loginbackground.jpg');
   background-size: cover;
   background-repeat: no-repeat;
   background-attachment: fixed;

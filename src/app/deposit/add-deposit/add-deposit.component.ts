@@ -69,6 +69,7 @@ export class AddDepositComponent implements OnInit {
 
     this.http.post(`${this.depositBaseUrl}/add`, newDeposit).subscribe({
       next: () => {
+        this.playBeep();
         alert('Deposit added successfully!');
         this.router.navigate(['/deposit']);
       },
@@ -78,6 +79,17 @@ export class AddDepositComponent implements OnInit {
       }
     });
   }
+
+  private playBeep() {
+    const context = new (window.AudioContext || (window as any).webkitAudioContext)();
+    const oscillator = context.createOscillator();
+    oscillator.type = 'square';
+    oscillator.frequency.setValueAtTime(440, context.currentTime); // A4 note
+    oscillator.connect(context.destination);
+    oscillator.start();
+    oscillator.stop(context.currentTime + 0.2); // 0.2 sec beep
+  }
+
 
   // Helper: Get current IST datetime without seconds (yyyy-MM-ddTHH:mm)
   private getCurrentISTDateTimeNoSeconds(): string {

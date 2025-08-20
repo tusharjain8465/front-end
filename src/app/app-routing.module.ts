@@ -18,6 +18,17 @@ import { AuthGuard } from './auth/auth.guard'; // 👈 Import the guard
 import { SalesDashboardComponent } from './sales-dashboard/sales-dashboard.component';
 import { DepositComponent } from './deposit/deposit.component';
 import { AddDepositComponent } from './deposit/add-deposit/add-deposit.component';
+import { SupplierAddComponent } from './supplier/supplier-add/supplier-add.component';
+import { SupplierOutBillComponent } from './supplier/supplier-out-bill/supplier-out-bill.component';
+import { SupplierAllBillsComponent } from './supplier/supplier-all-bills/supplier-all-bills.component';
+import { SupplierComponent } from './supplier/supplier.component';
+import { SupplierInBillComponent } from './supplier/supplier-in-bill/supplier-in-bill.component';
+import { AllSupplierComponent } from './supplier/all-supplier/all-supplier.component';
+import { TrashComponent } from './trash/trash.component';
+import { OrderBookComponent } from './order-book/order-book.component';
+import { ExistingOrdersComponent } from './existing-orders/existing-orders.component';
+import { InvoiceComponent } from './invoice/invoice.component';
+
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -38,6 +49,27 @@ const routes: Routes = [
   // 👇 Deposit routes
   { path: 'deposit', component: DepositComponent, canActivate: [AuthGuard] },
   { path: 'deposit/add', component: AddDepositComponent, canActivate: [AuthGuard] },
+
+  { path: 'add-client', component: AddClientComponent, canActivate: [AuthGuard] },
+  { path: 'existing-clients', component: ExistingClientsComponent, canActivate: [AuthGuard] },
+
+  { path: 'supplier', component: SupplierComponent, canActivate: [AuthGuard] },
+  { path: 'supplier/add', component: SupplierAddComponent, canActivate: [AuthGuard] },
+  { path: 'supplier/out-bill', component: SupplierOutBillComponent, canActivate: [AuthGuard] },
+  { path: 'supplier/in-bill', component: SupplierInBillComponent, canActivate: [AuthGuard] },
+
+  { path: 'supplier/all-bill', component: SupplierAllBillsComponent, canActivate: [AuthGuard] },
+  { path: 'supplier/all-supplier', component: AllSupplierComponent, canActivate: [AuthGuard] },
+  { path: 'trash', component: TrashComponent, canActivate: [AuthGuard] },
+  { path: 'order', component: OrderBookComponent, canActivate: [AuthGuard] },
+  { path: 'existing-order', component: ExistingOrdersComponent, canActivate: [AuthGuard] },
+  { path: 'invoice', component: InvoiceComponent, canActivate: [AuthGuard] },
+
+
+
+
+
+
 
   // Wildcard route (optional)
   { path: '**', redirectTo: 'login' }

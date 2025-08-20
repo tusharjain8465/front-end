@@ -2,7 +2,7 @@
   max-width: 960px;
   margin: 40px auto;
   padding: 30px;
-  background-color: #fafafa;
+  background-color: #ffffff; /* clean white */
   border-radius: 12px;
   border: 1px solid #e0e0e0;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
@@ -10,11 +10,14 @@
   text-align: center;
 }
 
-h2 {
+.profit-container h2 {
   font-size: 26px;
   margin-bottom: 25px;
-  color: #333;
+  color: #1976d2; /* blue heading */
   font-weight: 600;
+  border-bottom: 2px solid #2196f3;
+  display: inline-block;
+  padding-bottom: 5px;
 }
 
 .filter-section {
@@ -33,7 +36,7 @@ label {
   font-size: 14px;
   font-weight: 500;
   margin-bottom: 6px;
-  color: #555;
+  color: #004080; /* navy */
   display: block;
 }
 
@@ -46,13 +49,19 @@ input[type="number"] {
   border-radius: 6px;
   font-size: 14px;
   background-color: #fff;
-  transition: border 0.2s ease-in-out;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+select:hover,
+input:hover {
+  border-color: #90caf9;
 }
 
 select:focus,
 input:focus {
-  border-color: #3f51b5;
+  border-color: #1976d2;
   outline: none;
+  box-shadow: 0 0 6px rgba(25, 118, 210, 0.3);
 }
 
 .date-range {
@@ -83,24 +92,25 @@ button {
   border-radius: 6px;
   border: none;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.1s ease;
+  transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
 }
 
 button:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
 }
 
 button:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 button:first-child {
-  background-color: #3f51b5;
+  background-color: #1976d2; /* primary blue */
   color: white;
 }
 
 .reset-btn {
-  background-color: #ff9800;
+  background-color: #64b5f6; /* softer blue instead of orange */
   color: white;
 }
 
@@ -121,13 +131,15 @@ button:first-child {
 }
 
 .profit {
-  color: #4caf50;
-  font-weight: bold;
+  color: #4caf50; /* keep green for clarity */
+  font-size: 20px;
+  font-weight: 700;
 }
 
 .loss {
-  color: #f44336;
-  font-weight: bold;
+  color: #f44336; /* keep red for clarity */
+  font-size: 20px;
+  font-weight: 700;
 }
 
 /* Responsive Design */

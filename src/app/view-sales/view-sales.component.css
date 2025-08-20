@@ -1,10 +1,11 @@
+/* View Sales – White + Dark Blue Theme */
 .view-sales-container {
-  padding: 24px 16px; /* horizontal padding for small screens */
   max-width: 1100px;
   margin: auto;
+  padding: 20px 16px;
   font-family: 'Segoe UI', sans-serif;
   color: #222;
-  overflow-x: hidden; /* prevent horizontal scroll */
+  overflow-x: hidden;
 }
 
 .view-sales-container h2 {
@@ -12,83 +13,132 @@
   margin-bottom: 20px;
   font-size: 26px;
   font-weight: 600;
-  color: #1e3a8a; /* deep sky blue navy */
+  color: #0d47a1; /* dark blue */
+}
+
+/* Filters + Pagination */
+.filters-pagination-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .filter-section {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 24px;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: flex-end;
 }
 
-.filter-section .filter-group {
+.filter-group {
   display: flex;
   flex-direction: column;
   min-width: 140px;
-  max-width: 220px;
-  flex-grow: 1;
+  flex: 1;
 }
 
-.filter-section label {
+.filter-group label {
   font-weight: 600;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
   font-size: 14px;
-  color: #333;
+  color: #0d47a1; /* dark blue */
 }
 
-.filter-section select,
-.filter-section input[type="date"],
-.filter-section button {
-  padding: 8px 14px;
-  border: 1px solid #a5d8ff;
-  border-radius: 6px;
+.filter-group select,
+.filter-group input[type="date"],
+.filter-group input[type="text"] {
+  padding: 8px 12px;
   font-size: 14px;
-  background: #fff;
+  border-radius: 6px;
+  border: 1px solid #0d47a1;
+  background: #ffffff;
+  color: #0d47a1;
   width: 100%;
   box-sizing: border-box;
 }
 
-.filter-section button {
-  background-color: #0ea5e9; /* sky blue */
+/* Reset + Pagination wrapper */
+.filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.reset-btn {
+  background-color: #0d47a1;
   color: white;
-  cursor: pointer;
-  transition: background-color 0.2s ease-in-out;
+  padding: 8px 14px;
   border: none;
-  min-width: 100px;
-  align-self: flex-start;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out;
 }
 
-.filter-section button:hover {
-  background-color: #0284c7; /* darker sky blue */
+.reset-btn:hover {
+  background-color: #08306b; /* darker navy */
 }
 
+/* Pagination */
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pagination button {
+  padding: 6px 12px;
+  border-radius: 5px;
+  border: 1px solid #0d47a1;
+  background: #ffffff;
+  color: #0d47a1;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pagination button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.pagination button:not(:disabled):hover {
+  background-color: #0d47a1;
+  color: white;
+}
+
+/* Pagination Info */
+.pagination-info {
+  font-size: 13px;
+  color: #555;
+}
+
+/* No Data Message */
 .no-data {
   text-align: center;
   margin-top: 40px;
   font-size: 16px;
-  color: #555;
+  color: #777;
 }
 
+/* Date Group & Entries */
 .date-group {
-  margin-bottom: 20px;
+  margin-top: 20px;
   padding: 14px;
   border-radius: 8px;
-  background: linear-gradient(145deg, #e0f7ff, #ffffff); /* soft sky blue gradient */
-  border: 1px solid #b3e5fc;
-  box-shadow: 0 4px 8px rgba(0, 123, 255, 0.05);
+  background: #ffffff; /* white */
+  border: 1px solid #0d47a1; /* dark blue border */
 }
 
 .date-group h3 {
   font-size: 18px;
   margin-bottom: 12px;
-  color: #0284c7; /* darker sky blue */
+  color: #0d47a1; /* dark blue */
 }
 
 .sale-entry {
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .entry-row {
@@ -98,13 +148,12 @@
   background: #ffffff;
   padding: 12px;
   border-radius: 6px;
-  border: 1px solid #cce7ff;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid #ccc;
+  transition: all 0.2s ease;
 }
 
 .entry-row:hover {
-  background-color: #f0faff;
-  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.1);
+  background-color: #f5f7fa; /* light gray hover */
 }
 
 .entry-row span,
@@ -116,151 +165,65 @@
   font-size: 13px;
 }
 
-.entry-row span::before,
-.entry-row label {
-  font-size: 11px;
-  font-weight: 600;
-  color: #555;
-  margin-bottom: 3px;
-}
-
-.entry-row.editing input,
-.entry-row.editing select {
-  padding: 5px;
-  border-radius: 4px;
-  border: 1px solid #a5d8ff;
-  background-color: #fff;
-}
-
-.entry-actions button {
-  margin-top: 8px;
-  padding: 5px 10px;
+/* Entry Actions */
+.entry-row .entry-actions button {
+  padding: 5px 8px;
   font-size: 12px;
-  border: none;
   border-radius: 4px;
   cursor: pointer;
-  width: 100%;
-  box-sizing: border-box;
+  border: none;
 }
 
-.entry-actions button:first-of-type {
-  background-color: #38bdf8; /* bright sky blue */
-  color: #000;
-}
-
-.entry-actions button:first-of-type:hover {
-  background-color: #0ea5e9;
-  color: white;
-}
-
-.entry-actions button:last-of-type {
-  background-color: #dc3545;
+.entry-row .entry-actions button:first-of-type {
+  background-color: #0d47a1; /* dark blue edit */
   color: #fff;
 }
 
-.entry-actions button:last-of-type:hover {
-  background-color: #b02a37;
+.entry-row .entry-actions button:last-of-type {
+  background-color: #e63946; /* red delete */
+  color: #fff;
 }
 
 .entry-row.editing .entry-actions {
-  grid-column: span 6;
   display: flex;
-  gap: 12px;
+  gap: 8px;
+  grid-column: span 6;
 }
 
-.entry-row.editing .entry-actions button:first-of-type {
-  background-color: #28a745;
-  color: white;
-  width: auto;
-  flex-grow: 1;
-}
-
-.entry-row.editing .entry-actions button:first-of-type:hover {
-  background-color: #218838;
-}
-
-.entry-row.editing .entry-actions button:last-of-type {
-  width: auto;
-  flex-grow: 1;
-}
-
-/* MOBILE RESPONSIVENESS */
+/* Mobile Responsiveness */
 @media (max-width: 768px) {
-  .view-sales-container {
-    padding: 16px 12px;
-    overflow-x: hidden; /* ensure no horizontal scroll */
-    max-width: 360px;   /* compact max width */
-    margin: auto;
-  }
-
-  /* Filters stack vertically */
   .filter-section {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .filter-section .filter-group {
-    max-width: 100%;
-    min-width: auto; /* remove min width */
-    margin-bottom: 12px;
+  .filter-actions {
+    justify-content: space-between;
+    flex-wrap: wrap;
   }
 
-  .filter-section button {
-    width: 100%;
-    min-width: unset;
-    align-self: stretch;
-    font-size: 14px;
-    padding: 8px 10px;
+  .pagination {
+    margin-left: auto;
   }
 
-  /* Entry rows become single column */
   .entry-row {
     grid-template-columns: 1fr !important;
-    gap: 12px;
-    padding: 14px;
   }
 
-  /* EDIT MODE: Stack form groups vertically and full width */
   .entry-row.editing {
     display: flex !important;
     flex-direction: column !important;
-    gap: 10px;
-    padding: 10px !important;
-    border-radius: 6px;
-    border: 1px solid #cce7ff;
   }
 
-  .entry-row.editing .form-group {
-    width: 100%;
-    margin-bottom: 8px;
-  }
-
-  .entry-row.editing input,
-  .entry-row.editing select {
-    width: 100% !important;
-    box-sizing: border-box;
-    font-size: 12px;
-  }
-
-  /* Edit mode actions stack vertically */
   .entry-row.editing .entry-actions {
     flex-direction: column !important;
-    gap: 8px;
+    width: 100%;
   }
 
   .entry-row.editing .entry-actions button {
-    width: 100% !important;
-    margin-top: 0;
-    box-sizing: border-box;
-  }
-
-  /* Entry actions buttons full width on mobile */
-  .entry-actions button {
     width: 100%;
-    margin-top: 0;
   }
 
-  /* Date group padding & font size smaller */
   .date-group {
     padding: 10px;
   }
@@ -270,7 +233,6 @@
   }
 }
 
-/* Smaller mobile adjustments */
 @media (max-width: 400px) {
   .view-sales-container h2 {
     font-size: 22px;
@@ -283,8 +245,13 @@
     font-size: 12px;
   }
 
-  .filter-section select,
-  .filter-section input[type="date"] {
+  .filter-group select,
+  .filter-group input[type="date"],
+  .filter-group input[type="text"] {
+    font-size: 13px;
+  }
+
+  .pagination span {
     font-size: 13px;
   }
 }

@@ -18,7 +18,7 @@ export class ProfitComponent implements OnInit {
   days: number | null = null;
   isSubmitted = false;
 
-  result = { totalSales: 0, profit: 0 };
+  result = { totalSales: 0, profit: 0, actualSales:0, deposit:0 };
 
   private salesBaseUrl = `${environment.apiBaseUrl}/api/sales`;
 
@@ -64,8 +64,10 @@ export class ProfitComponent implements OnInit {
 
     this.http.get<any>(url).subscribe({
       next: (data) => {
-        this.result.totalSales = data.sale;
+        this.result.totalSales = data.totalSales;
         this.result.profit = data.profit;
+        this.result.actualSales = data.actualSales;
+        this.result.deposit = data.deposit;
         this.isSubmitted = true;
       },
       error: (err) => {
@@ -80,6 +82,6 @@ export class ProfitComponent implements OnInit {
     this.endDate = '';
     this.days = null;
     this.isSubmitted = false;
-    this.result = { totalSales: 0, profit: 0 };
+    this.result = { totalSales: 0, profit: 0, actualSales:0, deposit:0 };
   }
 }

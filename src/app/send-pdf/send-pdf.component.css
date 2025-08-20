@@ -3,7 +3,7 @@
   max-width: 900px;
   margin: 60px auto;
   padding: 25px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(235, 255, 235, 0.85));
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(240, 248, 255, 0.85)); /* white + light blue tint */
   backdrop-filter: blur(15px);
   border-radius: 20px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
@@ -19,7 +19,7 @@
 h2 {
   text-align: center;
   margin-bottom: 25px;
-  color: #1b5e20; /* Dark green */
+  color: #1565c0; /* Dark blue */
   font-weight: 700;
   font-size: 1.8rem;
   letter-spacing: 0.5px;
@@ -40,7 +40,7 @@ h2 {
 .form-group label {
   font-weight: 600;
   margin-bottom: 6px;
-  color: #2e7d32; /* Medium green */
+  color: #0d47a1; /* Blue label */
 }
 
 /* Inputs & Selects */
@@ -51,22 +51,23 @@ input[type="datetime-local"],
 select {
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1px solid #bbb;
+  border: 1px solid #90caf9; /* light blue */
   font-size: 15px;
   outline: none;
+  background: #f1f8ff; /* subtle light blue */
   transition: all 0.2s ease;
 }
 
 input:focus,
 select:focus {
-  border-color: #43a047; /* Bright green focus */
-  box-shadow: 0 0 5px rgba(67, 160, 71, 0.4);
+  border-color: #1976d2; /* Blue focus */
+  box-shadow: 0 0 5px rgba(25, 118, 210, 0.4);
 }
 
 /* Buttons */
 button[type="submit"],
 .download-btn-container button {
-  background: linear-gradient(90deg, #43a047, #2e7d32);
+  background: linear-gradient(90deg, #1976d2, #1565c0);
   color: white;
   padding: 12px 20px;
   border: none;
@@ -79,11 +80,11 @@ button[type="submit"],
 
 button[type="submit"]:hover,
 .download-btn-container button:hover {
-  background: linear-gradient(90deg, #2e7d32, #1b5e20);
+  background: linear-gradient(90deg, #1565c0, #0d47a1);
   transform: translateY(-2px);
 }
 
-/* WhatsApp button style */
+/* WhatsApp button style (keep green for brand) */
 .whatsapp-btn {
   background: linear-gradient(90deg, #25D366, #128C7E);
 }
@@ -96,7 +97,7 @@ button[type="submit"]:hover,
 .toast {
   text-align: center;
   margin-top: 10px;
-  color: #2e7d32;
+  color: #1565c0; /* Blue success text */
   font-weight: 600;
   font-size: 1rem;
 }
@@ -112,7 +113,7 @@ button[type="submit"]:hover,
 .preview h3 {
   text-align: center;
   margin-bottom: 12px;
-  color: #388e3c;
+  color: #1976d2;
 }
 
 /* Buttons container */

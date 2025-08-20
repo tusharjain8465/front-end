@@ -2,7 +2,7 @@
   max-width: 1200px;
   margin: 50px auto;
   padding: 40px;
-  background: #fff8fb; /* soft pink background */
+  background: #ffffff; /* clean white */
   border-radius: 20px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -17,9 +17,9 @@
 h2 {
   font-size: 36px;
   margin-bottom: 25px;
-  color: #b23a48; /* deep rose */
+  color: #1976d2; /* blue heading */
   font-weight: 700;
-  border-bottom: 2px solid #ff6f91; /* stronger pink */
+  border-bottom: 2px solid #2196f3; /* brighter blue */
   display: inline-block;
   padding-bottom: 5px;
 }
@@ -36,7 +36,7 @@ h2 {
 .filter-section label {
   font-weight: 500;
   font-size: 18px;
-  color: #333;
+  color: #004080; /* navy blue */
 }
 
 select {
@@ -49,9 +49,9 @@ select {
 }
 
 select:focus {
-  border-color: #ff6f91;
+  border-color: #1976d2;
   outline: none;
-  box-shadow: 0 0 5px rgba(255, 111, 145, 0.3);
+  box-shadow: 0 0 5px rgba(25, 118, 210, 0.3);
 }
 
 .history-list {
@@ -66,15 +66,15 @@ select:focus {
   gap: 12px;
   padding: 20px 25px;
   border-radius: 14px;
-  background: linear-gradient(145deg, #ffe4ec, #ffffff); /* faint pink gradient */
+  background: linear-gradient(145deg, #e3f2fd, #ffffff); /* faint blue gradient */
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
-  border-left: 5px solid #ff6f91; /* pink accent */
+  border-left: 5px solid #1976d2; /* blue accent */
 }
 
 .date-group h3 {
   font-size: 20px;
   font-weight: 600;
-  color: #ff6f91;
+  color: #1976d2;
   margin-bottom: 10px;
 }
 
@@ -92,9 +92,9 @@ select:focus {
 
 .sale-entry:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 18px rgba(255, 111, 145, 0.15);
-  background-color: #ffeaf1; /* lighter pink hover */
-  border-left: 4px solid #ff6f91;
+  box-shadow: 0 8px 18px rgba(25, 118, 210, 0.15);
+  background-color: #f0f7ff; /* light blue hover */
+  border-left: 4px solid #1976d2;
 }
 
 .sale-entry div {
@@ -104,7 +104,7 @@ select:focus {
 }
 
 .sale-entry strong {
-  color: #b23a48; /* deep rose */
+  color: #0d47a1; /* darker navy for emphasis */
 }
 
 .no-data {
@@ -136,7 +136,7 @@ select:focus {
   }
 
   .sale-entry {
-    grid-template-columns: 1fr; /* stack details vertically */
+    grid-template-columns: 1fr;
   }
 }
 
@@ -154,16 +154,15 @@ select:focus {
   }
 }
 
-
-/* Different faint pink shades for each date group */
+/* Different faint blue shades for each date group */
 .date-group:nth-child(1n) {
-  background: linear-gradient(145deg, #ffe4ec, #ffffff); /* light pink */
+  background: linear-gradient(145deg, #e3f2fd, #ffffff); /* light blue */
 }
 
 .date-group:nth-child(2n) {
-  background: linear-gradient(145deg, #ffd6e4, #ffffff); /* slightly deeper pink */
+  background: linear-gradient(145deg, #bbdefb, #ffffff); /* medium pastel blue */
 }
 
 .date-group:nth-child(3n) {
-  background: linear-gradient(145deg, #ffecf2, #ffffff); /* softer pastel pink */
+  background: linear-gradient(145deg, #e8f5fe, #ffffff); /* soft sky blue */
 }

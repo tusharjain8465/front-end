@@ -138,11 +138,22 @@ export class DepositComponent implements OnInit, OnDestroy {
 
     this.http.delete(`${this.depositBaseUrl}/delete/${deposit.id}`).subscribe({
       next: () => {
+        this.playBeep();
         this.deposits = this.deposits.filter(d => d.id !== deposit.id);
         this.filterByClient();
       },
       error: err => console.error('Failed to delete deposit:', err)
     });
+  }
+
+    private playBeep() {
+    const context = new (window.AudioContext || (window as any).webkitAudioContext)();
+    const oscillator = context.createOscillator();
+    oscillator.type = 'square';
+    oscillator.frequency.setValueAtTime(440, context.currentTime); // A4 note
+    oscillator.connect(context.destination);
+    oscillator.start();
+    oscillator.stop(context.currentTime + 0.2); // 0.2 sec beep
   }
 
 

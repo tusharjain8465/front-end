@@ -4,16 +4,19 @@
   background: #ffffff;
   padding: 30px;
   border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 16px rgba(25, 118, 210, 0.15); /* soft blue shadow */
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   transition: 0.3s ease-in-out;
+  border: 1px solid #e3f2fd; /* light blue border */
 }
 
 h2 {
   text-align: center;
-  color: #1976d2;
+  color: #1976d2; /* blue heading */
   margin-bottom: 25px;
   font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
 }
 
 form {
@@ -24,7 +27,7 @@ form {
 label {
   font-weight: 600;
   margin: 10px 0 5px;
-  color: #333;
+  color: #004080; /* darker blue instead of gray */
 }
 
 input {
@@ -33,12 +36,12 @@ input {
   border-radius: 6px;
   font-size: 15px;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 input:focus {
   border-color: #1976d2;
-  box-shadow: 0 0 5px rgba(25, 118, 210, 0.3);
+  box-shadow: 0 0 6px rgba(25, 118, 210, 0.3);
 }
 
 .error {
@@ -57,11 +60,13 @@ button {
   font-size: 16px;
   cursor: pointer;
   font-weight: 600;
-  transition: background-color 0.3s;
+  letter-spacing: 0.5px;
+  transition: background-color 0.3s, transform 0.2s;
 }
 
 button:hover {
   background-color: #125a9c;
+  transform: translateY(-2px);
 }
 
 button:disabled {
